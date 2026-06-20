@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Link Not Found</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container error-container">
+
+    <h1>🔗 Oops!</h1>
+
+    <p>{{ message or "This short link doesn't exist." }}</p>
+
+    <br>
+
+    <a href="/">
+        <button>Go Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>

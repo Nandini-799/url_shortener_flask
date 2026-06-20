@@ -1,0 +1,6 @@
+Flask
+Flask-MySQLdb
+Werkzeug
+qrcode
+Pillow
+python-dotenv

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Create Short URL</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Create Short URL</h2>
+
+    <form action="/create" method="POST">
+
+        <input
+        type="url"
+        name="url"
+        placeholder="Enter Long URL"
+        required>
+
+        <input
+        type="text"
+        name="custom_alias"
+        placeholder="Custom alias (optional)"
+        pattern="[A-Za-z0-9_-]{4,20}"
+        title="4-20 characters: letters, numbers, _ or -">
+
+        <select name="expiry_days">
+            <option value="">No expiry</option>
+            <option value="1">Expires in 1 day</option>
+            <option value="7">Expires in 7 days</option>
+            <option value="30">Expires in 30 days</option>
+        </select>
+
+        <button type="submit">
+            Generate Short URL
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">
+        Back To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

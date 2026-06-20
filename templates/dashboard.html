@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔗 URL Shortener Dashboard</h1>
+
+    <h3>Welcome {{ username }}</h3>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Statistics Cards -->
+
+    <div class="stats-container">
+
+        <div class="card">
+            <h3>Total URLs</h3>
+            <p>{{ total_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Active URLs</h3>
+            <p>{{ active_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>QR Codes</h3>
+            <p>{{ total_count }}</p>
+        </div>
+
+    </div>
+
+    <form action="/create" method="POST" class="create-form">
+
+        <input
+        type="url"
+        name="url"
+        placeholder="Enter Long URL (https://...)"
+        required>
+
+        <div class="create-form-row">
+
+            <input
+            type="text"
+            name="custom_alias"
+            placeholder="Custom alias (optional)"
+            pattern="[A-Za-z0-9_-]{4,20}"
+            title="4-20 characters: letters, numbers, _ or -">
+
+            <select name="expiry_days">
+                <option value="">No expiry</option>
+                <option value="1">Expires in 1 day</option>
+                <option value="7">Expires in 7 days</option>
+                <option value="30">Expires in 30 days</option>
+            </select>
+
+        </div>
+
+        <button type="submit">
+            Shorten URL
+        </button>
+
+    </form>
+
+    <br>
+
+    <!-- Search Box (server-side search via ?q=) -->
+
+    <form method="GET" action="/dashboard">
+        <input
+        type="text"
+        name="q"
+        id="searchBox"
+        placeholder="Search URLs..."
+        value="{{ search }}">
+    </form>
+
+    <br>
+
+    <table id="urlTable">
+
+        <tr>
+            <th>Original URL</th>
+            <th>Short URL</th>
+            <th>Clicks</th>
+            <th>QR Code</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for url in urls %}
+
+        <tr>
+
+            <td class="original-url-cell" title="{{ url[2] }}">{{ url[2] }}</td>
+
+            <td>
+
+                <a href="/{{ url[3] }}"
+                target="_blank">
+
+                {{ base_url }}/{{ url[3] }}
+
+                </a>
+
+                <button
+                type="button"
+                onclick="copyLink('{{ base_url }}/{{ url[3] }}')">
+                    Copy
+                </button>
+
+            </td>
+
+            <td>{{ url[4] }}</td>
+
+            <td>
+
+                <img
+                src="/qr_codes/{{ url[3] }}.png"
+                width="80"
+                height="80"
+                alt="QR Code">
+
+            </td>
+
+            <td>
+                {% if url[6] %}
+                    <span class="status-active">✅ Active</span>
+                {% else %}
+                    <span class="status-inactive">⛔ Inactive</span>
+                {% endif %}
+            </td>
+
+            <td class="actions-cell">
+
+                <a href="/toggle/{{ url[0] }}" class="action-btn toggle-btn">
+                    {% if url[6] %}Deactivate{% else %}Activate{% endif %}
+                </a>
+
+                <a href="/delete/{{ url[0] }}"
+                class="action-btn delete-btn"
+                onclick="return confirm('Delete this URL permanently?')">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        {% if urls|length == 0 %}
+        <tr>
+            <td colspan="6">No URLs yet. Create one above!</td>
+        </tr>
+        {% endif %}
+
+    </table>
+
+    <br>
+
+    <a href="/logout" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+
+    <footer>
+        <p>Developed by Deepagari Nandini</p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
