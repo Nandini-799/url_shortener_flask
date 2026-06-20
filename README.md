@@ -24,12 +24,6 @@ A full-stack URL shortener web app built with Flask and MySQL. Users can registe
 - **Frontend:** HTML, CSS, vanilla JavaScript
 - **Config:** Environment variables via `python-dotenv`
 
-## 📸 Screenshots
-
-| Home Page | Dashboard |
-|---|---|
-| _add screenshot here_ | _add screenshot here_ |
-
 ## 🚀 Getting Started
 
 ### Prerequisites
